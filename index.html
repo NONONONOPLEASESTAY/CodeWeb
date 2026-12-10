@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codeweb</title>
+  <style>
+    :root {
+      --bg-teal: #0b8793;
+      --bg-dark: #075f68;
+      --card-bg: #ffffff;
+      --border: #111827;
+      --accent-purple: #8b5cf6;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-teal);
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background-color: var(--bg-dark);
+      border-bottom: 3px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo span {
+      background: #0f172a;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 2px solid #38bdf8;
+      font-family: monospace;
+    }
+
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #111827;
+      border: 2px solid #ef4444;
+      display: inline-block;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .avatar-square {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 3px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .avatar-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .default-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f87171, #991b1b);
+      border: 2px solid var(--border);
+    }
+
+    .edit-badge {
+      position: absolute;
+      background: rgba(17, 24, 39, 0.85);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .banner-edit-badge {
+      top: 12px;
+      right: 12px;
+    }
+
+    .avatar-edit-badge {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-radius: 0;
+      border: none;
+      padding: 2px 0;
+      font-size: 0.68rem;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .box {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 4px 4px 0px var(--border);
+    }
+
+    button.btn {
+      background: var(--accent-purple);
+      color: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--border);
+    }
+
+    button.btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button.btn-secondary {
+      background: #e5e7eb;
+      color: var(--text-main);
+    }
+
+    .home-section {
+      background: #15803d;
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 4px 4px 0px var(--border);
+    }
+
+    .home-section h2 {
+      margin-top: 0;
+      color: #ffffff;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #9ca3af;
+      color: var(--text-main);
+      border: 4px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 6px 6px 0px var(--border);
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .modal-tabs button {
+      flex: 1;
+      padding: 8px;
+      font-weight: 700;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e5e7eb;
+    }
+
+    .modal-tabs button.active {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .hint-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 18px;
+    }
+
+    .error-msg {
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .upload-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .upload-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .file-drop {
+      background: #6b7280;
+      color: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .upload-inputs input[type="text"],
+    .upload-inputs textarea {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .dark-input {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
+
+    .checklist-box {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+    }
+
+    .status-bad {
+      background: #fee2e2;
+      color: var(--accent-red);
+    }
+
+    .status-ok {
+      background: #dcfce7;
+      color: var(--accent-green);
+    }
+
+    .banner {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background-size: cover;
+      background-position: center;
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      min-height: 165px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.1));
+      pointer-events: none;
+    }
+
+    .banner-info {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .banner-handle {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    .profile-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .purple-bar {
+      background: var(--accent-purple);
+      color: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .project-view-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .player-frame {
+      width: 100%;
+      min-height: 280px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .player-frame iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      display: block;
+    }
+
+    .reactions {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .side-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      padding: 10px;
+      border: 3px solid var(--border);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .upload-layout, .project-view-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-left">
+      <a class="logo" onclick="showView('home')"><span>&lt;&gt;</span> Codeweb</a>
+      <button class="nav-link" onclick="showView('upload')">Upload</button>
+      <button class="nav-link" onclick="showView('home')">Community</button>
+    </div>
+    <div class="nav-right" id="authArea">
+      <button class="nav-link" onclick="openAuthModal('signup')">Log in / Sign up</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="home-section">
+        <h2>Code projects</h2>
+        <div class="project-grid" id="projectsList">
+          <p style="color:#ffffff;">Loading projects...</p>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <h2>Studios</h2>
+        <div class="project-grid">
+          <div class="project-card" onclick="showView('upload')">
+            <strong>Featured HTML &amp; JS Projects</strong>
+            <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem;">Upload your own .html or .js project to appear here</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-upload" class="view">
+      <div class="upload-layout">
+        <div class="upload-inputs">
+          <label class="file-drop">
+            <strong id="fileLabel">Upload file (Must be .html or .js)</strong>
+            <input type="file" id="fileInput" accept=".html,.htm,.js" style="display:none;" />
+          </label>
+
+          <input type="text" id="titleInput" class="dark-input" placeholder="Title" />
+          <textarea id="bioInput" rows="3" placeholder="Bio"></textarea>
+          <textarea id="creditsInput" rows="2" placeholder="Credits"></textarea>
+        </div>
+
+        <div>
+          <div class="checklist-box">
+            <div class="check-item"><span id="checkFile" class="status-badge status-bad">X</span> File</div>
+            <div class="check-item"><span id="checkTitle" class="status-badge status-bad">X</span> Title</div>
+            <div class="check-item"><span id="checkMeta" class="status-badge status-bad">X</span> Bio / Credits</div>
+          </div>
+
+          <div id="uploadError" class="error-msg"></div>
+          <button id="uploadBtn" class="btn" style="width:100%;" disabled onclick="handleUploadSubmit()">Can't upload</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <div class="banner" id="profileBanner">
+        <div class="banner-overlay"></div>
+        <span class="edit-badge banner-edit-badge" id="bannerEditBadge" style="display:none;">Tap banner to change (Photo / GIF)</span>
+
+        <div class="banner-info">
+          <label class="avatar-square" id="profileAvatarBox" for="avatarInput">
+            <div class="default-dot"></div>
+            <span class="edit-badge avatar-edit-badge" id="avatarEditBadge" style="display:none;">Change</span>
+          </label>
+          <div onclick="event.stopPropagation()">
+            <div class="banner-handle" id="profileHandle">@User</div>
+            <div id="profileCountry" style="color:#e2e8f0; font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
+      <input type="file" id="bannerInput" accept="image/*" style="display:none;" />
+
+      <div id="profileUploadStatus" class="error-msg" style="text-align:center; color:#ffffff; background:rgba(0,0,0,0.3); padding:6px 12px; border-radius:6px; display:none; max-width:650px; margin:0 auto 12px;"></div>
+
+      <div class="profile-stack">
+        <div class="purple-bar" id="profileProjects">None yet!</div>
+        <div class="purple-bar">Featured Studio: None yet!</div>
+
+        <div class="box">
+          <div class="comment-form">
+            <input type="text" id="profileCommentInput" placeholder="Comment" />
+            <button class="btn" onclick="handlePostComment('profile')">Post</button>
+          </div>
+          <div id="profileCommentsList" style="color:var(--text-muted);">No comments yet, be the first!</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-project" class="view">
+      <h2 id="projectTitleDisplay" style="margin-top:0;">Project Title</h2>
+
+      <div class="project-view-grid">
+        <div>
+          <div class="player-frame" id="playerContainer"></div>
+
+          <div class="reactions">
+            <button class="reaction-btn" onclick="incrementReaction('likes')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#ef4444" stroke="#111827" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span id="likeCount">0</span>
+            </button>
+            <button class="reaction-btn" onclick="incrementReaction('stars')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#facc15" stroke="#111827" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="starCount">0</span>
+            </button>
+          </div>
+
+          <div class="box">
+            <div class="comment-form">
+              <input type="text" id="projectCommentInput" placeholder="Write a comment..." />
+              <button class="btn" onclick="handlePostComment('project')">Post</button>
+            </div>
+            <div id="projectCommentsList" style="color:var(--text-muted);">No comments yet, be the first!</div>
+          </div>
+        </div>
+
+        <div class="side-meta">
+          <div class="box">
+            <strong>Bio</strong>
+            <p id="projectBioDisplay" style="margin:8px 0 0;"></p>
+          </div>
+
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Credits</strong>
+              <button id="editCreditsBtn" class="btn btn-secondary" style="padding:4px 10px; font-size:0.85rem;" onclick="toggleEditCredits()">Edit</button>
+            </div>
+            <p id="projectCreditsDisplay" style="margin:8px 0 0; white-space:pre-line;"></p>
+            <div id="editCreditsBox" style="display:none; margin-top:10px;">
+              <textarea id="editCreditsInput" rows="3" style="width:100%; border:2px solid var(--border); border-radius:6px; padding:6px;"></textarea>
+              <button class="btn" style="margin-top:6px; padding:6px 12px; font-size:0.9rem;" onclick="handleSaveCredits()">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="authModal" onclick="if(event.target === this) this.classList.remove('open')">
+    <div class="modal-card">
+      <div class="modal-tabs">
+        <button id="tabSignup" class="active" onclick="switchAuthTab('signup')">Sign up</button>
+        <button id="tabLogin" onclick="switchAuthTab('login')">Log in</button>
+      </div>
+
+      <div id="signupFlow">
+        <div id="step-1">
+          <input type="text" id="regUsername" placeholder="Username" maxlength="19" />
+          <div class="hint-text">No spaces and must be under 20 characters long!</div>
+          <div class="error-msg" id="err-1"></div>
+          <button class="btn" style="width:100%;" onclick="nextSignupStep(1)">Next</button>
+        </div>
+
+        <div id="step-2" style="display:none;">
+          <input type="password" id="regPasscode" placeholder="Passcode" />
+          <div class="hint-text">Must be strong! (At least 6 characters)</div>
+          <div class="error-msg" id="err-2"></div>
+          <button class="btn" style="width:100%;" onclick="nextSignupStep(2)">Next</button>
+        </div>
+
+        <div id="step-3" style="display:none;">
+          <input type="text" id="regCountry" placeholder="Country" />
+          <div class="hint-text">DON'T prank people</div>
+          <div class="error-msg" id="err-3"></div>
+          <button class="btn" id="createAccBtn" style="width:100%;" onclick="finishSignup()">Create my account!</button>
+        </div>
+      </div>
+
+      <div id="loginFlow" style="display:none;">
+        <input type="text" id="loginUsername" placeholder="Username" />
+        <input type="password" id="loginPasscode" placeholder="Passcode" />
+        <div class="error-msg" id="err-login"></div>
+        <button class="btn" id="loginBtn" style="width:100%;" onclick="finishLogin()">Log in</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://kargezaweqjwwiesbtrz.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_uL1GY6jw47KZotX19NofYw_JkPJJia9';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let activeProject = null;
+    let activeProfileId = null;
+
+    function buildInternalEmail(username) {
+      return `codeweb.${username.toLowerCase()}@gmail.com`;
+    }
+
+    function setProfileStatus(msg) {
+      const statusEl = document.getElementById('profileUploadStatus');
+      if (!msg) {
+        statusEl.style.display = 'none';
+        statusEl.textContent = '';
+      } else {
+        statusEl.style.display = 'block';
+        statusEl.textContent = msg;
+      }
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Could not read selected image.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resizeStaticImageToDataUrl(file, maxWidth, maxHeight, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth || h > maxHeight) {
+            const ratio = Math.min(maxWidth / w, maxHeight / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(objectUrl);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Could not process image.'));
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    async function initApp() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user) {
+        currentUser = session.user;
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', currentUser.id)
+          .single();
+        currentProfile = profile;
+      }
+      updateAuthUI();
+      loadProjects();
+    }
+
+    function updateAuthUI() {
+      const authArea = document.getElementById('authArea');
+      if (currentProfile) {
+        const avatarHtml = currentProfile.avatar_url
+          ? `<img src="${currentProfile.avatar_url}" class="avatar" alt="Avatar" />`
+          : `<span class="avatar"></span>`;
+        authArea.innerHTML = `
+          <div class="user-pill" onclick="openProfile('${currentProfile.id}')">
+            ${avatarHtml}
+            <strong>${escapeHtml(currentProfile.username)}</strong>
+          </div>
+          <button class="nav-link" onclick="logOutUser()">Log out</button>
+        `;
+      } else {
+        authArea.innerHTML = `
+          <button class="nav-link" onclick="openAuthModal('signup')">Log in / Sign up</button>
+        `;
+      }
+    }
+
+    window.showView = function (viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      if (viewName === 'home') loadProjects();
+    };
+
+    window.openAuthModal = function (mode) {
+      switchAuthTab(mode);
+      document.getElementById('authModal').classList.add('open');
+    };
+
+    window.switchAuthTab = function (mode) {
+      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('signupFlow').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('loginFlow').style.display = mode === 'login' ? 'block' : 'none';
+
+      if (mode === 'signup') {
+        document.getElementById('step-1').style.display = 'block';
+        document.getElementById('step-2').style.display = 'none';
+        document.getElementById('step-3').style.display = 'none';
+      }
+    };
+
+    window.nextSignupStep = function (step) {
+      if (step === 1) {
+        const val = document.getElementById('regUsername').value.trim();
+        const err = document.getElementById('err-1');
+        if (!val) { err.textContent = 'Please enter a username.'; return; }
+        if (val.includes(' ')) { err.textContent = 'Username cannot contain spaces.'; return; }
+        if (!/^[a-zA-Z0-9_]+$/.test(val)) { err.textContent = 'Use only letters, numbers, or underscores.'; return; }
+        if (val.length >= 20) { err.textContent = 'Must be under 20 characters.'; return; }
+        err.textContent = '';
+        document.getElementById('step-1').style.display = 'none';
+        document.getElementById('step-2').style.display = 'block';
+      } else if (step === 2) {
+        const pass = document.getElementById('regPasscode').value;
+        const err = document.getElementById('err-2');
+        if (pass.length < 6) { err.textContent = 'Passcode must be at least 6 characters.'; return; }
+        err.textContent = '';
+        document.getElementById('step-2').style.display = 'none';
+        document.getElementById('step-3').style.display = 'block';
+      }
+    };
+
+    window.finishSignup = async function () {
+      const username = document.getElementById('regUsername').value.trim();
+      const passcode = document.getElementById('regPasscode').value;
+      const country = document.getElementById('regCountry').value.trim();
+      const err = document.getElementById('err-3');
+      const btn = document.getElementById('createAccBtn');
+
+      if (!country) { err.textContent = 'Please enter your country.'; return; }
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      try {
+        const internalEmail = buildInternalEmail(username);
+        const { data, error } = await supabase.auth.signUp({
+          email: internalEmail,
+          password: passcode
+        });
+        if (error) throw error;
+
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .insert({
+            id: data.user.id,
+            username: username,
+            country: country
+          })
+          .select()
+          .single();
+
+        if (profileError) throw profileError;
+
+        currentUser = data.user;
+        currentProfile = profile;
+        document.getElementById('authModal').classList.remove('open');
+        updateAuthUI();
+      } catch (e) {
+        err.textContent = e.message || 'Could not create account.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create my account!';
+      }
+    };
+
+    window.finishLogin = async function () {
+      const username = document.getElementById('loginUsername').value.trim();
+      const passcode = document.getElementById('loginPasscode').value;
+      const err = document.getElementById('err-login');
+      const btn = document.getElementById('loginBtn');
+
+      if (!username || !passcode) {
+        err.textContent = 'Enter both username and passcode.';
+        return;
+      }
+
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+
+      try {
+        const internalEmail = buildInternalEmail(username);
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: internalEmail,
+          password: passcode
+        });
+        if (error) throw error;
+
+        currentUser = data.user;
+        let { data: profile } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', currentUser.id)
+          .single();
+
+        if (!profile) {
+          const { data: created } = await supabase
+            .from('profiles')
+            .insert({ id: currentUser.id, username: username, country: 'Unknown' })
+            .select()
+            .single();
+          profile = created;
+        }
+
+        currentProfile = profile;
+        document.getElementById('authModal').classList.remove('open');
+        updateAuthUI();
+      } catch (e) {
+        err.textContent = e.message || 'Invalid username or passcode.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Log in';
+      }
+    };
+
+    window.logOutUser = async function () {
+      await supabase.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      updateAuthUI();
+      showView('home');
+    };
+
+    // --- CLICKABLE BANNER & AVATAR (DIRECT DATABASE SAVE, BYPASSES STORAGE CORS/SAFARI BUGS) ---
+    document.getElementById('profileBanner').addEventListener('click', (e) => {
+      if (e.target.closest('#profileAvatarBox')) return;
+      if (!currentUser || currentUser.id !== activeProfileId) {
+        setProfileStatus('Log in as @' + document.getElementById('profileHandle').textContent.replace('@', '') + ' to edit this banner.');
+        return;
+      }
+      document.getElementById('bannerInput').click();
+    });
+
+    document.getElementById('profileAvatarBox').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!currentUser || currentUser.id !== activeProfileId) {
+        setProfileStatus('Log in to edit your profile picture.');
+        return;
+      }
+    });
+
+    async function saveProfileImageDirect(file, columnName) {
+      if (!currentUser || !currentProfile) return;
+
+      setProfileStatus(`Saving ${columnName === 'avatar_url' ? 'profile picture' : 'banner'}...`);
+
+      try {
+        const isGif = file.type === 'image/gif' || file.name.toLowerCase().endsWith('.gif');
+        let finalDataUrl;
+
+        if (isGif) {
+          if (file.size > 3 * 1024 * 1024) {
+            throw new Error('GIFs must be under 3MB.');
+          }
+          finalDataUrl = await fileToDataUrl(file);
+        } else {
+          const maxW = columnName === 'avatar_url' ? 256 : 1200;
+          const maxH = columnName === 'avatar_url' ? 256 : 420;
+          finalDataUrl = await resizeStaticImageToDataUrl(file, maxW, maxH, 0.85);
+        }
+
+        const { data: updated, error: dbError } = await supabase
+          .from('profiles')
+          .update({ [columnName]: finalDataUrl })
+          .eq('id', currentUser.id)
+          .select()
+          .single();
+
+        if (dbError) throw dbError;
+
+        currentProfile = updated;
+        setProfileStatus('');
+        updateAuthUI();
+        openProfile(currentUser.id);
+      } catch (e) {
+        setProfileStatus('Error: ' + (e.message || 'Could not save image.'));
+      }
+    }
+
+    document.getElementById('avatarInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (f) saveProfileImageDirect(f, 'avatar_url');
+      e.target.value = '';
+    });
+
+    document.getElementById('bannerInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (f) saveProfileImageDirect(f, 'banner_url');
+      e.target.value = '';
+    });
+
+    // --- PROJECT UPLOAD ---
+    const fileInput = document.getElementById('fileInput');
+    const titleInput = document.getElementById('titleInput');
+    const bioInput = document.getElementById('bioInput');
+    const creditsInput = document.getElementById('creditsInput');
+    let selectedFile = null;
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (ext !== 'html' && ext !== 'htm' && ext !== 'js') {
+        alert('File must be .html or .js');
+        fileInput.value = '';
+        selectedFile = null;
+        document.getElementById('fileLabel').textContent = 'Upload file (Must be .html or .js)';
+        validateUpload();
+        return;
+      }
+      selectedFile = file;
+      document.getElementById('fileLabel').textContent = `File: ${file.name}`;
+      validateUpload();
+    });
+
+    [titleInput, bioInput, creditsInput].forEach(el => el.addEventListener('input', validateUpload));
+
+    function validateUpload() {
+      const hasFile = selectedFile !== null;
+      const hasTitle = titleInput.value.trim() !== '';
+      const hasMeta = bioInput.value.trim() !== '' && creditsInput.value.trim() !== '';
+
+      setCheck('checkFile', hasFile);
+      setCheck('checkTitle', hasTitle);
+      setCheck('checkMeta', hasMeta);
+
+      const btn = document.getElementById('uploadBtn');
+      if (hasFile && hasTitle && hasMeta) {
+        btn.disabled = false;
+        btn.textContent = 'Upload';
+      } else {
+        btn.disabled = true;
+        btn.textContent = "Can't upload";
+      }
+    }
+
+    function setCheck(id, ok) {
+      const el = document.getElementById(id);
+      el.textContent = ok ? 'OK' : 'X';
+      el.className = ok ? 'status-badge status-ok' : 'status-badge status-bad';
+    }
+
+    window.handleUploadSubmit = async function () {
+      const errEl = document.getElementById('uploadError');
+      errEl.textContent = '';
+
+      if (!currentUser || !currentProfile) {
+        openAuthModal('signup');
+        return;
+      }
+
+      const btn = document.getElementById('uploadBtn');
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+
+      try {
+        const textContent = await selectedFile.text();
+        const blob = new Blob([textContent], { type: 'text/plain' });
+        const ext = selectedFile.name.split('.').pop().toLowerCase();
+        const fileType = ext === 'js' ? 'js' : 'html';
+        const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const filePath = `${currentUser.id}/${Date.now()}_${safeName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('code-files')
+          .upload(filePath, blob, { contentType: 'text/plain', upsert: true });
+        if (uploadError) throw uploadError;
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('code-files')
+          .getPublicUrl(filePath);
+
+        const { data: project, error: dbError } = await supabase
+          .from('projects')
+          .insert({
+            author_id: currentUser.id,
+            title: titleInput.value.trim(),
+            bio: bioInput.value.trim(),
+            credits: `${creditsInput.value.trim()}
+This made by @${currentProfile.username}`,
+            file_url: publicUrl,
+            file_type: fileType
+          })
+          .select()
+          .single();
+
+        if (dbError) throw dbError;
+
+        fileInput.value = '';
+        selectedFile = null;
+        document.getElementById('fileLabel').textContent = 'Upload file (Must be .html or .js)';
+        titleInput.value = '';
+        bioInput.value = '';
+        creditsInput.value = '';
+        validateUpload();
+
+        openProject(project.id);
+      } catch (e) {
+        errEl.textContent = e.message || 'Upload failed.';
+        btn.disabled = false;
+        btn.textContent = 'Upload';
+      }
+    };
+
+    async function loadProjects() {
+      const list = document.getElementById('projectsList');
+      const { data: projects, error } = await supabase
+        .from('projects')
+        .select('*, profiles(id, username)')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        list.innerHTML = `<p style="color:#fee2e2;">Could not load projects: ${escapeHtml(error.message)}</p>`;
+        return;
+      }
+
+      if (!projects || projects.length === 0) {
+        list.innerHTML = `<p style="color:#ffffff;">No projects uploaded yet. Click Upload to publish the first one!</p>`;
+        return;
+      }
+
+      list.innerHTML = projects.map(p => `
+        <div class="project-card" onclick="openProject('${p.id}')">
+          <strong>${escapeHtml(p.title)}</strong>
+          <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem;">
+            by <span style="text-decoration:underline;" onclick="event.stopPropagation(); openProfile('${p.author_id}')">@${escapeHtml(p.profiles?.username || 'Unknown')}</span> | .${p.file_type}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    window.openProject = async function (projectId) {
+      const { data: p, error } = await supabase
+        .from('projects')
+        .select('*, profiles(username)')
+        .eq('id', projectId)
+        .single();
+
+      if (error || !p) return;
+      activeProject = p;
+
+      document.getElementById('projectTitleDisplay').textContent = p.title;
+      document.getElementById('projectBioDisplay').textContent = p.bio;
+      document.getElementById('projectCreditsDisplay').textContent = p.credits;
+      document.getElementById('likeCount').textContent = p.likes_count || 0;
+      document.getElementById('starCount').textContent = p.stars_count || 0;
+      document.getElementById('editCreditsBox').style.display = 'none';
+
+      const editBtn = document.getElementById('editCreditsBtn');
+      editBtn.style.display = currentUser?.id === p.author_id ? 'inline-block' : 'none';
+
+      const container = document.getElementById('playerContainer');
+      container.innerHTML = `<iframe sandbox="allow-scripts"></iframe>`;
+      try {
+        const res = await fetch(p.file_url);
+        const codeText = await res.text();
+        container.querySelector('iframe').srcdoc =
+          p.file_type === 'js' ? `<script>${codeText}<\/script>` : codeText;
+      } catch {
+        container.innerHTML = `<p style="padding:18px;">Unable to load project file.</p>`;
+      }
+
+      await loadComments('project', p.id);
+      showView('project');
+    };
+
+    window.toggleEditCredits = function () {
+      const box = document.getElementById('editCreditsBox');
+      document.getElementById('editCreditsInput').value = activeProject.credits;
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    };
+
+    window.handleSaveCredits = async function () {
+      const val = document.getElementById('editCreditsInput').value.trim();
+      if (!val || !activeProject) return;
+
+      const { error } = await supabase
+        .from('projects')
+        .update({ credits: val })
+        .eq('id', activeProject.id);
+
+      if (!error) {
+        activeProject.credits = val;
+        document.getElementById('projectCreditsDisplay').textContent = val;
+      }
+      document.getElementById('editCreditsBox').style.display = 'none';
+    };
+
+    window.incrementReaction = async function (type) {
+      if (!activeProject) return;
+      const field = type === 'likes' ? 'likes_count' : 'stars_count';
+      const newVal = (activeProject[field] || 0) + 1;
+
+      const { error } = await supabase
+        .from('projects')
+        .update({ [field]: newVal })
+        .eq('id', activeProject.id);
+
+      if (!error) {
+        activeProject[field] = newVal;
+        document.getElementById(type === 'likes' ? 'likeCount' : 'starCount').textContent = newVal;
+      }
+    };
+
+    window.openProfile = async function (profileId) {
+      activeProfileId = profileId;
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', profileId)
+        .single();
+
+      if (!profile) return;
+      const isOwner = currentUser?.id === profileId;
+
+      document.getElementById('profileHandle').textContent = `@${profile.username}`;
+      document.getElementById('profileCountry').textContent = profile.country;
+      setProfileStatus('');
+
+      const bannerEl = document.getElementById('profileBanner');
+      document.getElementById('bannerEditBadge').style.display = isOwner ? 'inline-block' : 'none';
+      if (profile.banner_url) {
+        bannerEl.style.backgroundImage = `url("${profile.banner_url}")`;
+      } else {
+        bannerEl.style.backgroundImage = 'linear-gradient(135deg, #0f172a, #1e293b)';
+      }
+
+      const avatarBox = document.getElementById('profileAvatarBox');
+      avatarBox.setAttribute('for', isOwner ? 'avatarInput' : '');
+      const avatarVisual = profile.avatar_url
+        ? `<img src="${profile.avatar_url}" alt="Avatar" />`
+        : `<div class="default-dot"></div>`;
+      const avatarBadge = isOwner
+        ? `<span class="edit-badge avatar-edit-badge">Change</span>`
+        : '';
+      avatarBox.innerHTML = avatarVisual + avatarBadge;
+
+      const { data: userProjects } = await supabase
+        .from('projects')
+        .select('id, title, file_type')
+        .eq('author_id', profileId)
+        .order('created_at', { ascending: false });
+
+      const bar = document.getElementById('profileProjects');
+      bar.innerHTML = userProjects?.length
+        ? userProjects.map(p => `<div style="cursor:pointer; margin:6px 0;" onclick="openProject('${p.id}')">${escapeHtml(p.title)} (.${p.file_type})</div>`).join('')
+        : 'None yet!';
+
+      await loadComments('profile', profileId);
+      showView('profile');
+    };
+
+    window.handlePostComment = async function (targetType) {
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+
+      const input = document.getElementById(targetType === 'project' ? 'projectCommentInput' : 'profileCommentInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const targetId = targetType === 'project' ? activeProject?.id : activeProfileId;
+      if (!targetId) return;
+
+      const { error } = await supabase.from('comments').insert({
+        author_id: currentUser.id,
+        body: text,
+        project_id: targetType === 'project' ? targetId : null,
+        profile_id: targetType === 'profile' ? targetId : null
+      });
+
+      if (!error) {
+        input.value = '';
+        await loadComments(targetType, targetId);
+      }
+    };
+
+    async function loadComments(targetType, targetId) {
+      const col = targetType === 'project' ? 'project_id' : 'profile_id';
+      const listEl = document.getElementById(targetType === 'project' ? 'projectCommentsList' : 'profileCommentsList');
+
+      const { data: comments } = await supabase
+        .from('comments')
+        .select('body, profiles(username)')
+        .eq(col, targetId)
+        .order('created_at', { ascending: false });
+
+      listEl.innerHTML = comments?.length
+        ? comments.map(c => `<div style="padding:6px 0; border-bottom:1px solid #e5e7eb; color:var(--text-main);">@${escapeHtml(c.profiles?.username || 'User')}: ${escapeHtml(c.body)}</div>`).join('')
+        : 'No comments yet, be the first!';
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
